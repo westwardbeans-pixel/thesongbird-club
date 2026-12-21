@@ -38,7 +38,7 @@ async function allSignups() {
 
 export default async (req) => {
   if (!process.env.ADMIN_PASSWORD) {
-    return new Response('Admin is off: set ADMIN_PASSWORD in Netlify (Site configuration > Environment variables), then redeploy.', { status: 503 });
+    return new Response('Admin is off: the site cannot see ADMIN_PASSWORD. In Netlify go to Project configuration > Environment variables, add ADMIN_PASSWORD (scope must include Functions, and it needs a Production value), then Deploys > Trigger deploy.', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   }
   if (!authorized(req)) {
     return new Response('Password required', { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="Songbird admin", charset="UTF-8"' } });
@@ -63,6 +63,7 @@ export default async (req) => {
 <body><div class="wrap" style="padding-top:28px;padding-bottom:40px">
 <h1 class="wordmark" style="font-size:1.8rem">Signups</h1>
 <div class="stats"><div><b>${rows.length}</b>total</div><div><b>${counts.Artist || 0}</b>Artist</div><div><b>${counts.Patron || 0}</b>Patron</div><div><b>${counts.Both || 0}</b>Both</div><div><b>${optedIn}</b>said yes to texts and email</div></div>
+<p class="muted" style="font-size:.9rem">Welcome email: ${process.env.RESEND_API_KEY ? 'on' : '<b style="color:#E5735F">off</b> (RESEND_API_KEY is not set in Netlify)'}</p>
 <p><a class="btn" style="max-width:280px" href="/admin/signups.csv">Download CSV</a></p>
 <div class="scroll"><table><thead><tr><th>When (UTC)</th><th>Username</th><th>Email</th><th>Phone</th><th>Type</th><th>Consent</th><th>Source</th><th>Email sent</th></tr></thead><tbody>
 ${rows.map((r) => `<tr><td>${esc(r.created_at.replace('T', ' ').slice(0, 16))}</td><td>${esc(r.username)}</td><td>${esc(r.email)}</td><td>${esc(pretty(r.phone))}</td><td>${esc(r.type)}</td><td>${r.consent ? 'yes' : 'no'}</td><td>${esc([r.utm_source, r.utm_medium, r.utm_campaign].filter(Boolean).join(' / ') || r.referrer || 'direct')}</td><td>${esc(r.email_status)}</td></tr>`).join('')}
