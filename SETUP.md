@@ -54,8 +54,6 @@ Sign up with your own email on the live site. Check: you land on /welcome, the e
 | --- | --- |
 | Logo files | Done. Your official transparent cardinal (bird only) is at the top, and your app icon is the favicon and phone home-screen icon. Both come from your Drive folder. |
 | Instagram handle | Set to `@thesongbird.club`. Search for `instagram.com/thesongbird.club` in `public/index.html`, `public/welcome.html` and `netlify/lib/email.mjs`. |
-| Checkout links | `public/index.html`, the three `data-checkout` buttons. Replace `href="#"` and change the label from "Presale opens soon" to "Buy". |
-| Open-call link | `public/index.html`, `data-link="open-call"`. |
 | Show start time | The calendar file `public/songbird-club-2027-03-27.ics` is an all-day event because no start time was set. Give a time and it gets updated. |
 
 ## Adding pages later
