@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Songbird Club · Live Album Recording and Art Auction</title>
+<meta name="description" content="A live album recorded in front of 40 people at Cova Cafe, Newark, with the cover art auctioned the same night. Free to attend. Make a free profile to bid on the art.">
+<meta name="theme-color" content="#0E0D0C">
+<link rel="canonical" href="https://thesongbird.club/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thesongbird.club/">
+<meta property="og:title" content="The Songbird Club">
+<meta property="og:description" content="Live Album Recording and Art Auction. First show Saturday, March 27, 2027 at Cova Cafe, Newark. Free to attend.">
+<meta property="og:image" content="https://thesongbird.club/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/fonts/crimson-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="wrap">
+      <img class="mark" src="/assets/bird-mark.svg" alt="" width="112" height="112">
+      <h1 class="wordmark">thesongbird.club</h1>
+      <p class="tagline">Live Album Recording and Art Auction</p>
+      <p class="lede">Free to attend. Make a free profile to bid on the art.</p>
+
+      <form id="signup" action="/api/signup" method="post" novalidate>
+        <div class="field">
+          <label class="sr" for="username">Username</label>
+          <input class="input" id="username" name="username" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required>
+          <span class="err" id="username-err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label class="sr" for="email">Email address</label>
+          <input class="input" id="email" name="email" type="email" placeholder="Email address" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
+          <span class="err" id="email-err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label class="sr" for="phone">Phone number</label>
+          <input class="input" id="phone" name="phone" type="tel" placeholder="Phone number" autocomplete="tel" inputmode="tel" maxlength="20" required>
+          <span class="err" id="phone-err" aria-live="polite"></span>
+        </div>
+
+        <fieldset>
+          <legend>I'm joining as a</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="type" value="Storyteller" required><span>Storyteller</span></label>
+            <label class="choice"><input type="radio" name="type" value="Patron"><span>Patron</span></label>
+            <label class="choice"><input type="radio" name="type" value="Both"><span>Both</span></label>
+          </div>
+          <span class="err" id="type-err" aria-live="polite"></span>
+        </fieldset>
+
+        <label class="consent"><input type="checkbox" name="consent" value="yes"><span>Text and email me about shows, drops and the auction.</span></label>
+
+        <!-- Spam trap: hidden from people, bots fill it in. -->
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="t" value="">
+        <input type="hidden" name="source" value="">
+
+        <button class="btn" type="submit">Join Now</button>
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </header>
+
+  <section id="first-show">
+    <div class="wrap">
+      <p class="kicker">The first show</p>
+      <p class="date">Saturday, March 27, 2027</p>
+      <p class="addr">Cova Cafe, 140 Halsey St, Newark</p>
+      <ul class="facts">
+        <li>Free entry, about 40 seats, first come, first served.</li>
+        <li>One live album recorded that night and the cover art auctioned the same night.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span>Come to the show. It's free.</span></li>
+        <li><span>Make a profile. That makes you a Listener, and Listeners can bid.</span></li>
+        <li><span>Take the night home: the live album, the cover art and the shirt.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="membership">
+    <div class="wrap">
+      <h2>Membership levels</h2>
+      <p class="muted">Membership starts free. The paid levels add perks; they don't decide who belongs.</p>
+      <div class="tiers">
+        <article class="tier free">
+          <h3>Listener</h3>
+          <p class="price">Free</p>
+          <p>Your profile. Bid at the auction, watch the live stream and replay, and get early word on every show.</p>
+          <a class="btn" href="#signup">Join Now</a>
+        </article>
+        <article class="tier">
+          <h3>Appreciator</h3>
+          <p class="price">$25 per album</p>
+          <ul>
+            <li>That show's live album, digital plus a print-on-demand CD (pick it up at the show, or pay shipping to have it mailed).</li>
+            <li>Your name in the digital liner notes.</li>
+            <li>The finalist art prints inside the CD.</li>
+          </ul>
+          <!-- CHECKOUT LINK: replace href="#" with the Appreciator checkout URL -->
+          <a class="btn btn-ghost" href="#" data-checkout="appreciator">Presale opens soon</a>
+        </article>
+        <article class="tier">
+          <h3>Collector</h3>
+          <p class="price">$75 per album</p>
+          <ul>
+            <li>Everything in Appreciator.</li>
+            <li>That show's tee.</li>
+            <li>Artist-talk access.</li>
+            <li>An early auction preview with a pre-bid window.</li>
+            <li>Priority for the 40 seats.</li>
+            <li>A loose set of the finalist prints.</li>
+            <li>10% off merch (never on the hat).</li>
+          </ul>
+          <!-- CHECKOUT LINK: replace href="#" with the Collector checkout URL -->
+          <a class="btn btn-ghost" href="#" data-checkout="collector">Presale opens soon</a>
+        </article>
+        <article class="tier">
+          <h3>Curator</h3>
+          <p class="price">$500 a year</p>
+          <p>Limited to 12 people, numbered. A club inside the club.</p>
+          <ul>
+            <li>All four live albums (digital, CD and tee each time).</li>
+            <li>The hat.</li>
+            <li>A signed cover-art print each album.</li>
+            <li>Print-on-demand vinyl.</li>
+            <li>A private first look and first-bid window at every auction.</li>
+            <li>Early entry to every show.</li>
+            <li>Brunch with the Songbird team.</li>
+            <li>A seat on the panel that picks the open-call finalists before the public vote.</li>
+          </ul>
+          <!-- CHECKOUT LINK: replace href="#" with the Curator checkout URL -->
+          <a class="btn btn-ghost" href="#" data-checkout="curator">Presale opens soon</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="the-art">
+    <div class="wrap">
+      <h2>The art</h2>
+      <p>Visual artists hear the music and paint what they hear. The top finalists present in two public artist talks on Zoom, every finalist is printed inside the album, and the winner becomes the cover and is auctioned the night of the show.</p>
+      <p>In March, two originals are auctioned: the main cover by Ricardo Osmondo Francis of APANAMAE and the open-call winner beside it. After March, one per show.</p>
+      <!-- OPEN CALL LINK: replace href="#" with the open-call page URL -->
+      <p class="links"><a href="#" data-link="open-call">For visual artists</a></p>
+    </div>
+  </section>
+
+  <section id="merch">
+    <div class="wrap">
+      <h2>Merch</h2>
+      <p>The Songbird tee, $60, sold on presale only and made to order. The cardinal is on the chest and the show's cover is framed on the back. Every tee comes with the digital live album through the QR code on the inside tag.</p>
+      <p>The hat is $100 and never discounted.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <!-- INSTAGRAM: confirm the handle; it appears here and on /welcome -->
+    <a class="ig" href="https://www.instagram.com/thesongbird.club/" rel="noopener" target="_blank" aria-label="The Songbird Club on Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+      <span>@thesongbird.club</span>
+    </a>
+    <p>Produced by Beans.</p>
+    <p><a href="mailto:hello@thesongbird.club">hello@thesongbird.club</a></p>
+    <p>&copy; 2026 The Songbird Club</p>
+  </div>
+</footer>
+
+<script src="/signup.js" defer></script>
+</body>
+</html>
