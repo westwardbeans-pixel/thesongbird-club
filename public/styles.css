@@ -115,3 +115,8 @@ footer p{margin:0 0 10px}
   :root{--wrap:44rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Centered section (first show) */
+.center{text-align:center}
+.center .facts li{border-bottom:0;padding-top:4px;text-wrap:balance}
+.center .addr{margin-bottom:8px}
