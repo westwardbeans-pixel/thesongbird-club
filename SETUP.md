@@ -11,7 +11,9 @@
 
 Every saved signup has: time, username, email, phone, type (Artist / Patron / Both), consent yes/no, UTM tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`), `ref`, referrer, landing page, country, and whether the welcome email sent.
 
-Tip: tag every link you post. Instagram bio: `https://thesongbird.club/?utm_source=instagram&utm_medium=bio`. A flyer QR code: `?utm_source=flyer&utm_campaign=march27`.
+The signup page lives at **thesongbird.club/join** (the home page shows the same page for now).
+
+Tip: tag every link you post. Instagram bio: `https://thesongbird.club/join?utm_source=instagram&utm_medium=bio`. A flyer QR code: `https://thesongbird.club/join?utm_source=flyer&utm_campaign=march27`.
 
 ## One-time setup (about 45 minutes, no code)
 

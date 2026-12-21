@@ -3,6 +3,17 @@
   functions = "netlify/functions"
 
 # /welcome serves welcome.html (Netlify does this automatically; kept explicit)
+# /join is the signup page (same page as the home page for now)
+[[redirects]]
+  from = "/join"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/join/"
+  to = "/index.html"
+  status = 200
+
 [[redirects]]
   from = "/welcome"
   to = "/welcome.html"
