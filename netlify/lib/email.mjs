@@ -3,12 +3,24 @@ import { env } from './env.mjs';
 // Needs the RESEND_API_KEY environment variable in Netlify. Without it, signups
 // still save; the email is skipped and the record says so.
 
-const SITE = 'https://thesongbird.club';
+const DEFAULT_SITE = 'https://thesongbird.club';
+
+// Links and the logo point at the address the person signed up on, so they work on
+// songbirdclub.netlify.app today and switch to thesongbird.club once the domain is connected.
+export function siteFrom(requestUrl) {
+  try {
+    const u = new URL(requestUrl);
+    const ok = u.protocol === 'https:' && /^(www\.)?thesongbird\.club$|^([a-z0-9-]+--)?songbirdclub\.netlify\.app$/.test(u.hostname);
+    return ok ? u.origin : DEFAULT_SITE;
+  } catch {
+    return DEFAULT_SITE;
+  }
+}
 const IG = 'https://www.instagram.com/thesongbird.club/';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export function welcomeEmail(username) {
+export function welcomeEmail(username, SITE = DEFAULT_SITE) {
   const subject = 'You\u2019re in. Welcome to The Songbird Club.';
   const text = [
     `Hi ${username},`,
@@ -54,8 +66,8 @@ export function welcomeEmail(username) {
   return { subject, text, html };
 }
 
-export async function sendWelcome(to, username) {
-  const { subject, text, html } = welcomeEmail(username);
+export async function sendWelcome(to, username, site = DEFAULT_SITE) {
+  const { subject, text, html } = welcomeEmail(username, site);
   const key = env('RESEND_API_KEY');
   const from = env('MAIL_FROM') || 'The Songbird Club <hello@thesongbird.club>';
 

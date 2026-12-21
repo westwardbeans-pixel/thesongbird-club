@@ -1,5 +1,5 @@
 import { getStore } from '@netlify/blobs';
-import { sendWelcome } from '../lib/email.mjs';
+import { sendWelcome, siteFrom } from '../lib/email.mjs';
 
 // Every signup is saved in Netlify Blobs (storage built into Netlify).
 // Key "email/<address>" holds the full record; "username/<name>" reserves the username.
@@ -100,7 +100,7 @@ export default async (req, context) => {
     return reply(409, { ok: false, field: 'username', error: 'That username is taken. Try another.' });
   }
 
-  record.email_status = await sendWelcome(email, username);
+  record.email_status = await sendWelcome(email, username, siteFrom(req.url));
   await store.setJSON(`email/${email}`, record);
 
   return reply(200, { ok: true, username });
