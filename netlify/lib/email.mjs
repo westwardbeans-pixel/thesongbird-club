@@ -33,6 +33,7 @@ export function welcomeEmail(username) {
   const html = `<!DOCTYPE html><html><body style="margin:0;background:#0E0D0C;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0E0D0C;"><tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;color:#F3E6D3;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.55;">
+<tr><td align="center" style="padding-bottom:10px;"><img src="${SITE}/assets/bird-mark.png" width="72" alt="" style="display:block;border:0;width:72px;height:auto;"></td></tr>
 <tr><td align="center" style="padding-bottom:6px;font-size:28px;">thesongbird.club</td></tr>
 <tr><td align="center" style="padding-bottom:28px;font-style:italic;color:#BFB3A3;font-size:16px;">Live Album Recording and Art Auction</td></tr>
 <tr><td style="padding-bottom:14px;">Hi ${esc(username)},</td></tr>

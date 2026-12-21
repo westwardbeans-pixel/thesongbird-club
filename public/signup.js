@@ -55,7 +55,7 @@
     else if (!EMAIL.test(e)) bad('email', 'That email address doesn\u2019t look right.');
     if (!p) bad('phone', 'Add your phone number.');
     else if (!phoneOk(p)) bad('phone', 'Use a 10-digit US number, or start with + and your country code.');
-    if (!t) bad('type', 'Choose Storyteller, Patron or Both.');
+    if (!t) bad('type', 'Choose Artist, Patron or Both.');
     if (first) {
       var el = first === 'type' ? form.querySelector('input[name=type]') : f[first];
       if (el && el.focus) el.focus();

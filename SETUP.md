@@ -9,7 +9,7 @@
 - **Welcome email** goes out through **Resend** from hello@thesongbird.club the moment someone signs up.
 - **Your list** lives at **thesongbird.club/admin** (username `admin`, password you pick). It shows counts and a table, and has a **Download CSV** button.
 
-Every saved signup has: time, username, email, phone, type (Storyteller / Patron / Both), consent yes/no, UTM tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`), `ref`, referrer, landing page, country, and whether the welcome email sent.
+Every saved signup has: time, username, email, phone, type (Artist / Patron / Both), consent yes/no, UTM tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`), `ref`, referrer, landing page, country, and whether the welcome email sent.
 
 Tip: tag every link you post. Instagram bio: `https://thesongbird.club/?utm_source=instagram&utm_medium=bio`. A flyer QR code: `?utm_source=flyer&utm_campaign=march27`.
 
@@ -50,7 +50,7 @@ Sign up with your own email on the live site. Check: you land on /welcome, the e
 
 | What | Where |
 | --- | --- |
-| Real logo files | Drop `bird mark.png` into `public/assets/` as `bird-mark.png` and `app icon.png` as `app-icon.png`. Change `/assets/bird-mark.svg` to `/assets/bird-mark.png` in `public/index.html` and `public/welcome.html`, and point the `apple-touch-icon` and `icon` links at `app-icon.png`. The current cardinal is a placeholder. |
+| Logo files | Done. Your official transparent cardinal (bird only) is at the top, and your app icon is the favicon and phone home-screen icon. Both come from your Drive folder. |
 | Instagram handle | Set to `@thesongbird.club`. Search for `instagram.com/thesongbird.club` in `public/index.html`, `public/welcome.html` and `netlify/lib/email.mjs`. |
 | Checkout links | `public/index.html`, the three `data-checkout` buttons. Replace `href="#"` and change the label from "Presale opens soon" to "Buy". |
 | Open-call link | `public/index.html`, `data-link="open-call"`. |

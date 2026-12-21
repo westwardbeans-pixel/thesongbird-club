@@ -32,7 +32,8 @@ async function allSignups() {
   const store = getStore({ name: 'signups', consistency: 'strong' });
   const { blobs } = await store.list({ prefix: 'email/' });
   const rows = await Promise.all(blobs.map((b) => store.get(b.key, { type: 'json' })));
-  return rows.filter(Boolean).sort((a, b) => b.created_at.localeCompare(a.created_at));
+  // Early signups were stored as "Storyteller", which is now "Artist".
+  return rows.filter(Boolean).map((r) => (r.type === 'Storyteller' ? { ...r, type: 'Artist' } : r)).sort((a, b) => b.created_at.localeCompare(a.created_at));
 }
 
 export default async (req) => {
@@ -61,7 +62,7 @@ export default async (req) => {
 <style>.wrap{max-width:72rem}table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #24211E;white-space:nowrap}th{color:#BFB3A3;font-weight:600}.scroll{overflow-x:auto}.stats{display:flex;gap:22px;flex-wrap:wrap;margin:8px 0 18px;color:#BFB3A3}.stats b{color:#F3E6D3;font-size:1.3rem;display:block}</style></head>
 <body><div class="wrap" style="padding-top:28px;padding-bottom:40px">
 <h1 class="wordmark" style="font-size:1.8rem">Signups</h1>
-<div class="stats"><div><b>${rows.length}</b>total</div><div><b>${counts.Storyteller || 0}</b>Storyteller</div><div><b>${counts.Patron || 0}</b>Patron</div><div><b>${counts.Both || 0}</b>Both</div><div><b>${optedIn}</b>said yes to texts and email</div></div>
+<div class="stats"><div><b>${rows.length}</b>total</div><div><b>${counts.Artist || 0}</b>Artist</div><div><b>${counts.Patron || 0}</b>Patron</div><div><b>${counts.Both || 0}</b>Both</div><div><b>${optedIn}</b>said yes to texts and email</div></div>
 <p><a class="btn" style="max-width:280px" href="/admin/signups.csv">Download CSV</a></p>
 <div class="scroll"><table><thead><tr><th>When (UTC)</th><th>Username</th><th>Email</th><th>Phone</th><th>Type</th><th>Consent</th><th>Source</th><th>Email sent</th></tr></thead><tbody>
 ${rows.map((r) => `<tr><td>${esc(r.created_at.replace('T', ' ').slice(0, 16))}</td><td>${esc(r.username)}</td><td>${esc(r.email)}</td><td>${esc(pretty(r.phone))}</td><td>${esc(r.type)}</td><td>${r.consent ? 'yes' : 'no'}</td><td>${esc([r.utm_source, r.utm_medium, r.utm_campaign].filter(Boolean).join(' / ') || r.referrer || 'direct')}</td><td>${esc(r.email_status)}</td></tr>`).join('')}

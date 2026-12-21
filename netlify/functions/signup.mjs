@@ -4,7 +4,7 @@ import { sendWelcome } from '../lib/email.mjs';
 // Every signup is saved in Netlify Blobs (storage built into Netlify).
 // Key "email/<address>" holds the full record; "username/<name>" reserves the username.
 
-const TYPES = ['Storyteller', 'Patron', 'Both'];
+const TYPES = ['Artist', 'Patron', 'Both'];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const USER = /^[A-Za-z0-9._-]{2,30}$/;
 const MIN_FILL_MS = 2500; // real people take longer than this to fill the form
@@ -59,7 +59,7 @@ export default async (req, context) => {
   if (!USER.test(username)) return reply(400, { ok: false, field: 'username', error: 'Use 2 to 30 letters, numbers, dots, dashes or underscores. No spaces.' });
   if (!EMAIL.test(email)) return reply(400, { ok: false, field: 'email', error: 'That email address doesn\u2019t look right.' });
   if (!phone) return reply(400, { ok: false, field: 'phone', error: 'Use a 10-digit US number, or start with + and your country code.' });
-  if (!memberType) return reply(400, { ok: false, field: 'type', error: 'Choose Storyteller, Patron or Both.' });
+  if (!memberType) return reply(400, { ok: false, field: 'type', error: 'Choose Artist, Patron or Both.' });
 
   let source = {};
   try { source = JSON.parse(data.source || '{}') || {}; } catch {}
