@@ -28,12 +28,25 @@
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var USER = /^[A-Za-z0-9._-]{2,30}$/;
 
+  // Country code picker: show "US +1" on the button, full names in the list.
+  var cc = form.elements.country, ccLabel = document.getElementById('cc-label');
+  function dial() { var o = cc && cc.options[cc.selectedIndex]; return o ? o.getAttribute('data-dial') : '1'; }
+  if (cc && ccLabel) {
+    var syncCC = function () { ccLabel.textContent = cc.value + ' +' + dial(); };
+    cc.addEventListener('change', function () { syncCC(); setErr('phone'); });
+    syncCC();
+  }
+
+  // Quick check here; the server does the full per-country check.
   function phoneOk(v) {
     var d = v.replace(/[^\d+]/g, '');
     if (d.charAt(0) === '+') return /^\+\d{8,15}$/.test(d);
     d = d.replace(/\D/g, '');
-    if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
-    return /^[2-9]\d{2}[2-9]\d{6}$/.test(d);
+    if (dial() === '1') {
+      if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+      return /^[2-9]\d{2}[2-9]\d{6}$/.test(d);
+    }
+    return d.length >= 4 && d.length <= 14;
   }
 
   function setErr(name, text) {
@@ -54,7 +67,7 @@
     if (!e) bad('email', 'Add your email address.');
     else if (!EMAIL.test(e)) bad('email', 'That email address doesn\u2019t look right.');
     if (!p) bad('phone', 'Add your phone number.');
-    else if (!phoneOk(p)) bad('phone', 'Use a 10-digit US number, or start with + and your country code.');
+    else if (!phoneOk(p)) bad('phone', dial() === '1' ? 'Use a 10-digit number, like 973-555-0142.' : 'That number doesn\u2019t look right for the country you picked.');
     if (!t) bad('type', 'Choose Artist, Patron or Both.');
     if (first) {
       var el = first === 'type' ? form.querySelector('input[name=type]') : f[first];

@@ -1,4 +1,5 @@
 import { getStore } from '@netlify/blobs';
+import { parsePhoneNumberFromString, getCountryCallingCode } from 'libphonenumber-js';
 import { sendWelcome, siteFrom } from '../lib/email.mjs';
 
 // Every signup is saved in Netlify Blobs (storage built into Netlify).
@@ -9,15 +10,16 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const USER = /^[A-Za-z0-9._-]{2,30}$/;
 const MIN_FILL_MS = 2500; // real people take longer than this to fill the form
 
-function normalizePhone(raw) {
-  let d = String(raw || '').replace(/[^\d+]/g, '');
-  if (d.startsWith('+')) {
-    if (/^\+1\d{10}$/.test(d)) d = d.slice(2); // fall through to the US check
-    else return /^\+\d{8,15}$/.test(d) ? d : null;
-  }
-  d = d.replace(/\D/g, '');
-  if (d.length === 11 && d.startsWith('1')) d = d.slice(1);
-  return /^[2-9]\d{2}[2-9]\d{6}$/.test(d) ? `+1${d}` : null;
+// Turn what was typed plus the picked country into a full international number.
+// A number typed with a leading + wins over the picker.
+function normalizePhone(raw, country) {
+  const iso = /^[A-Z]{2}$/.test(country || '') ? country : 'US';
+  const p = parsePhoneNumberFromString(String(raw || '').trim(), iso);
+  if (!p || !p.isValid()) return null;
+  // Keep the country they picked when it shares the number's code (+1 covers the US, Canada
+  // and the Caribbean; +44 covers the UK and the Channel Islands).
+  const picked = p.countryCallingCode === getCountryCallingCode(iso);
+  return { e164: p.number, country: picked ? iso : p.country || iso };
 }
 
 function clean(v, max = 200) {
@@ -52,13 +54,14 @@ export default async (req, context) => {
 
   const username = clean(data.username, 60);
   const email = clean(data.email, 254).toLowerCase();
-  const phone = normalizePhone(data.phone);
+  const phoneInfo = normalizePhone(data.phone, clean(data.country, 2).toUpperCase());
+  const phone = phoneInfo && phoneInfo.e164;
   const memberType = TYPES.find((t) => t.toLowerCase() === clean(data.type).toLowerCase());
   const consent = ['yes', 'on', 'true', '1'].includes(clean(data.consent).toLowerCase());
 
   if (!USER.test(username)) return reply(400, { ok: false, field: 'username', error: 'Use 2 to 30 letters, numbers, dots, dashes or underscores. No spaces.' });
   if (!EMAIL.test(email)) return reply(400, { ok: false, field: 'email', error: 'That email address doesn\u2019t look right.' });
-  if (!phone) return reply(400, { ok: false, field: 'phone', error: 'Use a 10-digit US number, or start with + and your country code.' });
+  if (!phone) return reply(400, { ok: false, field: 'phone', error: 'That number doesn\u2019t look right for the country you picked.' });
   if (!memberType) return reply(400, { ok: false, field: 'type', error: 'Choose Artist, Patron or Both.' });
 
   let source = {};
@@ -70,6 +73,7 @@ export default async (req, context) => {
     username,
     email,
     phone,
+    phone_country: phoneInfo.country,
     type: memberType,
     consent,
     utm_source: pick('utm_source'),

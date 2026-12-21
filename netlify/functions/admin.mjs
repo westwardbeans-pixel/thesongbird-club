@@ -5,7 +5,7 @@ import { timingSafeEqual } from 'node:crypto';
 // Password-protected signup list at /admin, CSV download at /admin/signups.csv.
 // Username: admin. Password: the ADMIN_PASSWORD environment variable in Netlify.
 
-const COLUMNS = ['created_at', 'username', 'email', 'phone', 'phone_e164', 'type', 'consent', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'ref', 'referrer', 'landing_page', 'country', 'email_status'];
+const COLUMNS = ['created_at', 'username', 'email', 'phone', 'phone_e164', 'phone_country', 'type', 'consent', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'ref', 'referrer', 'landing_page', 'country', 'email_status'];
 
 function authorized(req) {
   const pass = env('ADMIN_PASSWORD');
@@ -66,8 +66,8 @@ export default async (req) => {
 <div class="stats"><div><b>${rows.length}</b>total</div><div><b>${counts.Artist || 0}</b>Artist</div><div><b>${counts.Patron || 0}</b>Patron</div><div><b>${counts.Both || 0}</b>Both</div><div><b>${optedIn}</b>said yes to texts and email</div></div>
 <p class="muted" style="font-size:.9rem">Welcome email: ${env('RESEND_API_KEY') ? 'on' : '<b style="color:#E5735F">off</b> (RESEND_API_KEY is not set in Netlify)'}</p>
 <p><a class="btn" style="max-width:280px" href="/admin/signups.csv">Download CSV</a></p>
-<div class="scroll"><table><thead><tr><th>When (UTC)</th><th>Username</th><th>Email</th><th>Phone</th><th>Type</th><th>Consent</th><th>Source</th><th>Email sent</th></tr></thead><tbody>
-${rows.map((r) => `<tr><td>${esc(r.created_at.replace('T', ' ').slice(0, 16))}</td><td>${esc(r.username)}</td><td>${esc(r.email)}</td><td>${esc(pretty(r.phone))}</td><td>${esc(r.type)}</td><td>${r.consent ? 'yes' : 'no'}</td><td>${esc([r.utm_source, r.utm_medium, r.utm_campaign].filter(Boolean).join(' / ') || r.referrer || 'direct')}</td><td>${esc(r.email_status)}</td></tr>`).join('')}
+<div class="scroll"><table><thead><tr><th>When (UTC)</th><th>Username</th><th>Email</th><th>Phone</th><th>Country</th><th>Type</th><th>Consent</th><th>Source</th><th>Email sent</th></tr></thead><tbody>
+${rows.map((r) => `<tr><td>${esc(r.created_at.replace('T', ' ').slice(0, 16))}</td><td>${esc(r.username)}</td><td>${esc(r.email)}</td><td>${esc(pretty(r.phone))}</td><td>${esc(r.phone_country || '')}</td><td>${esc(r.type)}</td><td>${r.consent ? 'yes' : 'no'}</td><td>${esc([r.utm_source, r.utm_medium, r.utm_campaign].filter(Boolean).join(' / ') || r.referrer || 'direct')}</td><td>${esc(r.email_status)}</td></tr>`).join('')}
 </tbody></table></div></div></body></html>`;
   return new Response(html, { headers: { ...noStore, 'Content-Type': 'text/html; charset=utf-8' } });
 };
