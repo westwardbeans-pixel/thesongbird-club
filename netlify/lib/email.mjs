@@ -1,3 +1,4 @@
+import { env } from './env.mjs';
 // Welcome email. Sent through Resend (resend.com) from hello@thesongbird.club.
 // Needs the RESEND_API_KEY environment variable in Netlify. Without it, signups
 // still save; the email is skipped and the record says so.
@@ -55,8 +56,8 @@ export function welcomeEmail(username) {
 
 export async function sendWelcome(to, username) {
   const { subject, text, html } = welcomeEmail(username);
-  const key = process.env.RESEND_API_KEY;
-  const from = process.env.MAIL_FROM || 'The Songbird Club <hello@thesongbird.club>';
+  const key = env('RESEND_API_KEY');
+  const from = env('MAIL_FROM') || 'The Songbird Club <hello@thesongbird.club>';
 
   if (!key) {
     // Local testing: write the email to a folder instead of sending it.
