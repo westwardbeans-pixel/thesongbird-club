@@ -25,12 +25,12 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
   const text = [
     `Hi ${username},`,
     '',
-    'Thanks for joining The Songbird Club. Your free profile makes you a Listener member, and Listeners can bid at the art auction.',
+    'Thanks for joining The Songbird Club. You\u2019re in, and members can bid at the art auction.',
     '',
     'The first show',
     'Saturday, March 27, 2027',
     'Cova Cafe, 140 Halsey St, Newark',
-    'Free entry, about 40 seats, first come, first served.',
+    'Free entry with Songbird membership.',
     '',
     'One artist, a two-piece band and a room of about 40 people. We record the night as a live album and auction the cover art before you leave.',
     '',
@@ -52,12 +52,12 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
 <tr><td align="center" style="padding-bottom:6px;font-size:28px;">thesongbird.club</td></tr>
 <tr><td align="center" style="padding-bottom:28px;font-style:italic;color:#BFB3A3;font-size:16px;">Live Album Recording and Art Auction</td></tr>
 <tr><td style="padding-bottom:14px;">Hi ${esc(username)},</td></tr>
-<tr><td style="padding-bottom:22px;">Thanks for joining The Songbird Club. Your free profile makes you a Listener member, and Listeners can bid at the art auction.</td></tr>
+<tr><td style="padding-bottom:22px;">Thanks for joining The Songbird Club. You&rsquo;re in, and members can bid at the art auction.</td></tr>
 <tr><td style="border-top:1px solid #4A433C;border-bottom:1px solid #4A433C;padding:18px 0;">
 <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C8392C;font-family:Arial,sans-serif;">The first show</div>
 <div style="font-size:22px;padding-top:4px;">Saturday, March 27, 2027</div>
 <div style="color:#BFB3A3;">Cova Cafe, 140 Halsey St, Newark</div>
-<div style="color:#BFB3A3;padding-top:6px;">Free entry, about 40 seats, first come, first served.</div>
+<div style="color:#BFB3A3;padding-top:6px;">Free entry with Songbird membership.</div>
 </td></tr>
 <tr><td style="padding:22px 0;">One artist, a two-piece band and a room of about 40 people. We record the night as a live album and auction the cover art before you leave.</td></tr>
 <tr><td style="padding-bottom:12px;"><a href="${SITE}/songbird-club-2027-03-27.ics" style="display:block;background:#A70F0E;border:1px solid #B22A1F;border-radius:12px;color:#F3E6D3;text-align:center;text-decoration:none;padding:14px;font-family:Arial,sans-serif;font-weight:bold;">Add to calendar</a></td></tr>
