@@ -12,6 +12,7 @@ The club in one paragraph: James Rashad records live albums in front of a small 
 
 - **A Songbird profile is the ticket.** Members RSVP free. We take 100+ RSVPs for about 40 seats, because people don't always show. Arrive early to get in.
 - **The member list is the asset.** Every signup gives us an email and a phone number. That list is how we sell the presale, the drops and the album.
+- **A signup is a request, not instant membership.** The team reviews each one and replies within 48 hours. Entry is free with Songbird membership.
 - **It's a front door to the app.** The club lives in the Songbird Club app, built on Reetune's Artist One. Artist One's own sign-up is unreliable, so this page collects signups and the team sets up app accounts by hand. The app link is never posted publicly. Members get it by text and email.
 - **It tracks marketing.** Every link we post carries UTM tags, so we can see which platform and which content series brings people in.
 
@@ -21,13 +22,13 @@ The club in one paragraph: James Rashad records live albums in front of a small 
 
 **Pages and routes**
 - `/` and `/join`: the signup page (same file). It shows the wordmark, "Live Album Recording and Art Auction", "Join free. Members get exclusive access to art, merch & more.", the form, then the first-show date and address.
-- `/welcome`: the thank-you page after signup. It shows the show date, a downloadable calendar file (.ics) for March 27, 2027, and a tip to check the spam or Promotions folder.
+- `/welcome`: the thank-you page after signup. It says the request is in and the team will get back to them by text and email within 48 hours. It also shows the show date, a downloadable calendar file (.ics) for March 27, 2027, and a tip to check the spam or Promotions folder.
 - `/api/signup`: the function that receives the form.
 - `/admin` and `/admin/signups.csv`: a password-protected signup list and its CSV export (HTTP Basic auth, username `admin`, password from an environment variable).
 
 **The form fields**
 - **Username:** 2 to 30 letters, numbers, dots, dashes or underscores. It must be unique.
-- **Email:** it must be unique. A second signup with the same email gets "You're already in."
+- **Email:** it must be unique. A second signup with the same email gets "We already have your request."
 - **Phone:** with a country-code dropdown (US +1 by default). It's checked and stored in international format with libphonenumber. A number typed with a leading + overrides the dropdown.
 - **Member type:** Artist, Patron or Both.
 - **Consent checkbox:** "Text and email me about shows, drops and the auction."
@@ -38,7 +39,7 @@ The club in one paragraph: James Rashad records live albums in front of a small 
 2. **Validation** of each field, with a plain-English error shown next to the field.
 3. **Duplicate protection.** The email is claimed first, then the username, and each claim succeeds only if the key is new, so two people can't grab the same one at the same moment. If the username is taken, the email claim is released so the person can try another username.
 4. **The saved record** holds: the time, username, email, phone, phone country, member type, consent, the UTM tags (source, medium, campaign, term, content), ref, referrer, landing page, the visitor's country (from Netlify's location data), and whether the welcome email sent.
-5. **Welcome email** through Resend, from hello@thesongbird.club with replies to that address. Subject: "You're in. Welcome to The Songbird Club." It includes a tip to move it to the inbox and add us to contacts.
+5. **Confirmation email** through Resend, from hello@thesongbird.club with replies to that address. Subject: "We got your request. The Songbird Club." It says the team will review the request and reply by text and email within 48 hours, and includes a tip to move it to the inbox and add us to contacts.
 6. **Redirect to `/welcome`.** It works without JavaScript too.
 
 **Email routing:** hello@thesongbird.club forwards to the team's inbox through ImprovMX.
@@ -53,10 +54,5 @@ The club in one paragraph: James Rashad records live albums in front of a small 
 - Never put secrets in code, docs or chat. Keys go in Netlify environment variables only.
 - Writing voice: direct, warm and short. Active verbs. Never use "tapestry", "unleash", "delve", "testament" or "vibrant". Don't write in the "it's not just X, it's Y" pattern.
 - The plan: the bare domain thesongbird.club will later point to the Songbird Club app, while /join, /welcome and /admin stay on this site. That move is on hold until the team gives the go-ahead.
-
-# Known out-of-date copy (needs fixing)
-
-- `/welcome` still says "You're a Listener member now". The member types are Artist, Patron or Both.
-- `/welcome` still says "Free entry, about 40 seats, first come, first served." The model is now: RSVP with your Songbird profile, and arrive early to get a seat.
 
 Start by playing back the page's purpose in two sentences and the signup flow in five steps. Then ask me your questions.
