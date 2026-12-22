@@ -25,7 +25,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
   const text = [
     `Hi ${username},`,
     '',
-    'Thanks for your interest in The Songbird Club. Your request is in. Our team will review it and get back to you soon by text and email.',
+    'Thanks for your interest in The Songbird Club. Your request is in. Our team will review it and get back to you by text and email within 48 hours.',
     '',
     'The first show',
     'Saturday, March 27, 2027',
@@ -52,7 +52,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
 <tr><td align="center" style="padding-bottom:6px;font-size:28px;">thesongbird.club</td></tr>
 <tr><td align="center" style="padding-bottom:28px;font-style:italic;color:#BFB3A3;font-size:16px;">Live Album Recording and Art Auction</td></tr>
 <tr><td style="padding-bottom:14px;">Hi ${esc(username)},</td></tr>
-<tr><td style="padding-bottom:22px;">Thanks for your interest in The Songbird Club. Your request is in. Our team will review it and get back to you soon by text and email.</td></tr>
+<tr><td style="padding-bottom:22px;">Thanks for your interest in The Songbird Club. Your request is in. Our team will review it and get back to you by text and email within 48 hours.</td></tr>
 <tr><td style="border-top:1px solid #4A433C;border-bottom:1px solid #4A433C;padding:18px 0;">
 <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C8392C;font-family:Arial,sans-serif;">The first show</div>
 <div style="font-size:22px;padding-top:4px;">Saturday, March 27, 2027</div>

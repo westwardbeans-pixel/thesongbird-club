@@ -95,7 +95,7 @@
         btn.disabled = false; btn.textContent = 'Join Now';
         if (j.field) { setErr(j.field, j.error); var el = form.elements[j.field]; if (el && el.focus) el.focus(); }
         if (j.code === 'already_in') {
-          msg.innerHTML = 'We already have your request. Our team will get back to you soon. <a href="/welcome">See the show details</a>.';
+          msg.innerHTML = 'We already have your request. Our team will get back to you within 48 hours. <a href="/welcome">See the show details</a>.';
           return;
         }
         if (!j.field) { msg.className = 'form-msg bad'; msg.textContent = j.error || 'Something went wrong on our end. Try again in a minute.'; }
