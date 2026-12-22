@@ -95,7 +95,7 @@ export default async (req, context) => {
   // email at the same moment can't both get through.
   const claimed = await store.setJSON(`email/${email}`, record, { onlyIfNew: true });
   if (!claimed.modified) {
-    return reply(409, { ok: false, code: 'already_in', error: 'You\u2019re already in.' });
+    return reply(409, { ok: false, code: 'already_in', error: 'We already have your request.' });
   }
 
   const userClaim = await store.set(userKey, email, { onlyIfNew: true });
