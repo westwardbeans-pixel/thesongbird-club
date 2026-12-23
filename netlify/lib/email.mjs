@@ -30,7 +30,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
     'The first show',
     'Saturday, March 27, 2027',
     'Cova Cafe, 140 Halsey St, Newark',
-    'Free entry with Songbird membership.',
+    'Free entry. Guests always welcome.',
     '',
     'One artist, a two-piece band and a room of about 40 people. We record the night as a live album and auction the cover art before you leave.',
     '',
@@ -57,7 +57,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
 <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C8392C;font-family:Arial,sans-serif;">The first show</div>
 <div style="font-size:22px;padding-top:4px;">Saturday, March 27, 2027</div>
 <div style="color:#BFB3A3;">Cova Cafe, 140 Halsey St, Newark</div>
-<div style="color:#BFB3A3;padding-top:6px;">Free entry with Songbird membership.</div>
+<div style="color:#BFB3A3;padding-top:6px;">Free entry. Guests always welcome.</div>
 </td></tr>
 <tr><td style="padding:22px 0;">One artist, a two-piece band and a room of about 40 people. We record the night as a live album and auction the cover art before you leave.</td></tr>
 <tr><td style="padding-bottom:12px;"><a href="${SITE}/songbird-club-2027-03-27.ics" style="display:block;background:#A70F0E;border:1px solid #B22A1F;border-radius:12px;color:#F3E6D3;text-align:center;text-decoration:none;padding:14px;font-family:Arial,sans-serif;font-weight:bold;">Add to calendar</a></td></tr>
