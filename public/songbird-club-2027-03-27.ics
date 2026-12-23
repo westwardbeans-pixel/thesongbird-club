@@ -10,9 +10,9 @@ DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:The Songbird Club: Live Album Recording and Art Auction
 LOCATION:Cova Cafe\, 140 Halsey St\, Newark\, NJ
-DESCRIPTION:The first Songbird Club show. Free entry. Guests always welcome.
-  One live album recorded that night and the cover art auctioned the same n
- ight. https://thesongbird.club/welcome
+DESCRIPTION:The first Songbird Club show. Free entry. Guests always welcome
+ . One live album recorded that night and the cover art auctioned the same 
+ night. https://thesongbird.club/welcome
 URL:https://thesongbird.club/welcome
 END:VEVENT
 END:VCALENDAR
