@@ -2,9 +2,9 @@ You're joining a project already in motion. Read this whole brief before you sug
 
 # What you're looking at
 
-**thesongbird.club/join** is the signup page for **The Songbird Club**, a live-music and art membership. West World Beans ("Beans") runs it out of Newark, NJ. It has one job: turn a visitor into a member with a profile we can reach by email and text.
+**thesongbird.club/join** is the signup page for **The Songbird Club**, a live-music and art membership. It's produced by Beans, out of Newark, NJ. Everything public says "Produced by Beans," and the only names used in public are James Rashad and The Songbird Club. It has one job: turn a visitor into a member with a profile we can reach by email and text.
 
-The club in one paragraph: James Rashad records live albums in front of a small room (about 40 seats) at Cova Cafe, 140 Halsey St, Newark. The first show is Saturday, March 27, 2027. Each night ends with a live auction of the art. Visual artists compete in an open call to make that art, and the winning piece also goes on a limited $60 tee. Entry is free. The money comes from the presale (albums, merch), the drops, the auction and sponsors. There is no door money.
+The club in one paragraph: James Rashad records live albums in front of a small room (about 40 seats) at Cova Cafe, 140 Halsey St, Newark. The first show is Saturday, March 27, 2027. Each night opens as an art show, then the performance is recorded after the cafe closes. Visual artists send in artist submissions (never call it a competition); the selected piece is auctioned, opening in the room with bidding and payment online, and it also goes on a $60 show tee. Entry is free and guests are always welcome; members get members-only prices. The money comes from the presale (CDs, merch), the show tees, the auction and sponsors. There is no door money.
 
 **Who it's for:** Black professionals, collectors and tastemakers. The feel is upscale and quiet luxury: cream and black, a red cardinal, a serif typeface. It's an invitation, not a flyer.
 
@@ -21,7 +21,7 @@ The club in one paragraph: James Rashad records live albums in front of a small 
 **Stack:** a static site on Netlify (HTML, CSS and a little vanilla JS) plus two Netlify Functions. Signups are stored in Netlify Blobs, and email is sent through Resend. There is no framework and no external database. Domain: thesongbird.club (registered at Spaceship).
 
 **Pages and routes**
-- `/` and `/join`: the signup page (same file). It shows the wordmark, "Live Album Recording and Art Auction", "Join free. Members get exclusive access to art, merch & more.", the form, then the first-show date and address.
+- `/` and `/join`: the signup page (same file). It shows the wordmark, "Live Album Recording and Art Auction", "Join free. Members get members-only prices and exclusive access to art, merch & more.", the form, then the first-show date and address.
 - `/welcome`: the thank-you page after signup. It says the request is in and the team will get back to them by text and email within 48 hours. It also shows the show date, a downloadable calendar file (.ics) for March 27, 2027, and a tip to check the spam or Promotions folder.
 - `/api/signup`: the function that receives the form.
 - `/admin` and `/admin/signups.csv`: a password-protected signup list and its CSV export (HTTP Basic auth, username `admin`, password from an environment variable).
