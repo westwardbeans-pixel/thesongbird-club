@@ -32,7 +32,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
     'Cova Cafe, 140 Halsey St, Newark',
     'Free entry. Guests always welcome.',
     '',
-    'One artist, a two-piece band and a room of about 40 people. We record the night as a live album and auction the cover art before you leave.',
+    'It opens as an art show. Then a live album, recorded in a room of about 40 people. The auction for the night\u2019s art opens in the room and runs online.',
     '',
     `Add it to your calendar: ${SITE}/songbird-club-2027-03-27.ics`,
     `Follow along on Instagram: ${IG}`,
@@ -59,7 +59,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
 <div style="color:#BFB3A3;">Cova Cafe, 140 Halsey St, Newark</div>
 <div style="color:#BFB3A3;padding-top:6px;">Free entry. Guests always welcome.</div>
 </td></tr>
-<tr><td style="padding:22px 0;">One artist, a two-piece band and a room of about 40 people. We record the night as a live album and auction the cover art before you leave.</td></tr>
+<tr><td style="padding:22px 0;">It opens as an art show. Then a live album, recorded in a room of about 40 people. The auction for the night&rsquo;s art opens in the room and runs online.</td></tr>
 <tr><td style="padding-bottom:12px;"><a href="${SITE}/songbird-club-2027-03-27.ics" style="display:block;background:#A70F0E;border:1px solid #B22A1F;border-radius:12px;color:#F3E6D3;text-align:center;text-decoration:none;padding:14px;font-family:Arial,sans-serif;font-weight:bold;">Add to calendar</a></td></tr>
 <tr><td style="padding-bottom:26px;" align="center"><a href="${IG}" style="color:#F3E6D3;">Follow @thesongbird.club on Instagram</a></td></tr>
 <tr><td style="color:#BFB3A3;font-size:15px;padding-bottom:18px;">Found this in spam or Promotions? Move it to your inbox and add hello@thesongbird.club to your contacts, so show news reaches you.</td></tr>
