@@ -29,6 +29,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
     '',
     'Save the date',
     'Saturday, March 27, 2027',
+    'An intimate room. Location revealed to members first.',
     'Free entry. Guests always welcome.',
     '',
     'It opens as an art show. Then a live album, recorded in a room of about 40 people. The auction for the night\u2019s art opens in the room and runs online.',
@@ -55,6 +56,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
 <tr><td style="border-top:1px solid #4A433C;border-bottom:1px solid #4A433C;padding:18px 0;">
 <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C8392C;font-family:Arial,sans-serif;">Save the date</div>
 <div style="font-size:22px;padding-top:4px;">Saturday, March 27, 2027</div>
+<div style="color:#BFB3A3;">An intimate room. Location revealed to members first.</div>
 <div style="color:#BFB3A3;padding-top:6px;">Free entry. Guests always welcome.</div>
 </td></tr>
 <tr><td style="padding:22px 0;">It opens as an art show. Then a live album, recorded in a room of about 40 people. The auction for the night&rsquo;s art opens in the room and runs online.</td></tr>
