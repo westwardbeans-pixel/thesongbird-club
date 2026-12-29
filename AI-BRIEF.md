@@ -2,9 +2,9 @@ You're joining a project already in motion. Read this whole brief before you sug
 
 # What you're looking at
 
-**thesongbird.club/join** is the signup page for **The Songbird Club**, a live-music and art membership. It's produced by Beans, out of Newark, NJ. Everything public says "Produced by Beans," and the only names used in public are James Rashad and The Songbird Club. It has one job: turn a visitor into a member with a profile we can reach by email and text.
+**thesongbird.club/join** is the signup page for **The Songbird Club**, a live-music and art membership. It's produced by BEANS, out of Newark, NJ. Everything public says "Produced by BEANS," and the only names used in public are JAMES RASHAD and The Songbird Club. It has one job: turn a visitor into a member with a profile we can reach by email and text.
 
-The club in one paragraph: James Rashad records live albums in front of a small room (about 40 seats). The first show is Saturday, March 27, 2027 (save the date). The venue is confirmed: Cova Cafe, 140 Halsey St, Newark. James Rashad records the live album I Love You and I Love Myself that night. Each night opens as an art show, then the performance is recorded after the cafe closes. Visual artists send in artist submissions (never call it a competition); the selected piece is auctioned, opening in the room with bidding and payment online, and it also goes on a $60 show tee. Entry is free and guests are always welcome; members get members-only prices. The money comes from the presale (CDs, merch), the show tees, the auction and sponsors. There is no door money.
+The club in one paragraph: **JAMES RASHAD** records live albums in front of a small room (about 40 seats). The first show is Saturday, March 27, 2027 (save the date). The venue is confirmed: Cova Cafe, 140 Halsey St, Newark. JAMES RASHAD records the live album ***I Love You and I Love Myself*** that night. Each night opens as an art show, then the performance is recorded after the cafe closes. Visual artists send in artist submissions (never call it a competition); the selected piece is auctioned, opening in the room with bidding and payment online, and it also goes on a $60 show tee. Entry is free and guests are always welcome; members get members-only prices. The money comes from the presale (CDs, merch), the show tees, the auction and sponsors. There is no door money.
 
 **Who it's for:** Black professionals, collectors and tastemakers. The feel is upscale and quiet luxury: cream and black, a red cardinal, a serif typeface. It's an invitation, not a flyer.
 
@@ -52,6 +52,7 @@ The club in one paragraph: James Rashad records live albums in front of a small 
 
 - Keep it fast, plain and accessible. No frameworks, no trackers beyond the UTM tags, no pop-ups.
 - Never put secrets in code, docs or chat. Keys go in Netlify environment variables only.
+- Name styling: the artist is always **JAMES RASHAD**, all caps and bold. Project titles (the album and haiku collection ***I Love You and I Love Myself***) are bold italic. The producer is always **BEANS**, all caps. Where text can't be bold (meta tags, plain-text email, calendar files), use the caps alone.
 - Writing voice: direct, warm and short. Active verbs. Never use "tapestry", "unleash", "delve", "testament" or "vibrant". Don't write in the "it's not just X, it's Y" pattern.
 - The plan: the bare domain thesongbird.club will later point to the Songbird Club app, while /join, /welcome and /admin stay on this site. That move is on hold until the team gives the go-ahead.
 

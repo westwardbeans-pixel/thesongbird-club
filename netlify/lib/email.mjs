@@ -29,7 +29,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
     '',
     'Save the date',
     'Saturday, March 27, 2027',
-    'James Rashad records the live album I Love You and I Love Myself.',
+    'JAMES RASHAD records the live album I Love You and I Love Myself.',
     'Cova Cafe, 140 Halsey St, Newark',
     'Free entry. Guests always welcome.',
     '',
@@ -43,7 +43,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
     'Questions? Reply to this email.',
     '',
     'The Songbird Club',
-    'Produced by Beans.',
+    'Produced by BEANS.',
   ].join('\n');
 
   const html = `<!DOCTYPE html><html><body style="margin:0;background:#0E0D0C;">
@@ -57,7 +57,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
 <tr><td style="border-top:1px solid #4A433C;border-bottom:1px solid #4A433C;padding:18px 0;">
 <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C8392C;font-family:Arial,sans-serif;">Save the date</div>
 <div style="font-size:22px;padding-top:4px;">Saturday, March 27, 2027</div>
-<div style="padding-top:6px;">James Rashad records the live album <i>I Love You and I Love Myself</i>.</div>
+<div style="padding-top:6px;"><b>JAMES RASHAD</b> records the live album <b><i>I Love You and I Love Myself</i></b>.</div>
 <div style="color:#BFB3A3;">Cova Cafe, 140 Halsey St, Newark</div>
 <div style="color:#BFB3A3;padding-top:6px;">Free entry. Guests always welcome.</div>
 </td></tr>
@@ -65,7 +65,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
 <tr><td style="padding-bottom:12px;"><a href="${SITE}/songbird-club-2027-03-27.ics" style="display:block;background:#A70F0E;border:1px solid #B22A1F;border-radius:12px;color:#F3E6D3;text-align:center;text-decoration:none;padding:14px;font-family:Arial,sans-serif;font-weight:bold;">Add to calendar</a></td></tr>
 <tr><td style="padding-bottom:26px;" align="center"><a href="${IG}" style="color:#F3E6D3;">Follow @thesongbird.club on Instagram</a></td></tr>
 <tr><td style="color:#BFB3A3;font-size:15px;padding-bottom:18px;">Found this in spam or Promotions? Move it to your inbox and add hello@thesongbird.club to your contacts, so show news reaches you.</td></tr>
-<tr><td style="color:#BFB3A3;font-size:15px;">Questions? Reply to this email.<br><br>The Songbird Club<br>Produced by Beans.</td></tr>
+<tr><td style="color:#BFB3A3;font-size:15px;">Questions? Reply to this email.<br><br>The Songbird Club<br>Produced by BEANS.</td></tr>
 </table></td></tr></table></body></html>`;
 
   return { subject, text, html };
