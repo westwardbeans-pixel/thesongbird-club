@@ -29,6 +29,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
     '',
     'Save the date',
     'Saturday, March 27, 2027',
+    'James Rashad records the live album I Love You and I Love Myself.',
     'An intimate room. Location revealed to members first.',
     'Free entry. Guests always welcome.',
     '',
@@ -56,6 +57,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
 <tr><td style="border-top:1px solid #4A433C;border-bottom:1px solid #4A433C;padding:18px 0;">
 <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C8392C;font-family:Arial,sans-serif;">Save the date</div>
 <div style="font-size:22px;padding-top:4px;">Saturday, March 27, 2027</div>
+<div style="padding-top:6px;">James Rashad records the live album <i>I Love You and I Love Myself</i>.</div>
 <div style="color:#BFB3A3;">An intimate room. Location revealed to members first.</div>
 <div style="color:#BFB3A3;padding-top:6px;">Free entry. Guests always welcome.</div>
 </td></tr>

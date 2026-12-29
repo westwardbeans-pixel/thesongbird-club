@@ -5,12 +5,13 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:songbird-2027-03-27@thesongbird.club
-DTSTAMP:20261224T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:The Songbird Club: Live Album Recording and Art Auction
-DESCRIPTION:Save the date for the first Songbird Club show. Location coming
-  soon. Free entry. Guests always welcome. https://thesongbird.club/welcome
+DESCRIPTION:Save the date. James Rashad records the live album I Love You a
+ nd I Love Myself at the first Songbird Club show. Location coming soon. Fr
+ ee entry. Guests always welcome. https://thesongbird.club/welcome
 URL:https://thesongbird.club/welcome
 END:VEVENT
 END:VCALENDAR
