@@ -29,7 +29,8 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
     '',
     'Save the date',
     'Saturday, March 27, 2027',
-    'JAMES RASHAD records the live album I Love You and I Love Myself.',
+    'JAMES RASHAD records the live album',
+    'i love you and i love myself',
     'Cova Cafe, 140 Halsey St, Newark',
     'Free entry. Or watch via live stream!',
     '',
@@ -57,7 +58,7 @@ export function welcomeEmail(username, SITE = DEFAULT_SITE) {
 <tr><td style="border-top:1px solid #4A433C;border-bottom:1px solid #4A433C;padding:18px 0;">
 <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#C8392C;font-family:Arial,sans-serif;">Save the date</div>
 <div style="font-size:22px;padding-top:4px;">Saturday, March 27, 2027</div>
-<div style="padding-top:6px;"><b>JAMES RASHAD</b> records the live album <b><i>I Love You and I Love Myself</i></b>.</div>
+<div style="padding-top:6px;"><b>JAMES RASHAD</b> records the live album<br><b><i>i love you and i love myself</i></b></div>
 <div style="color:#BFB3A3;">Cova Cafe, 140 Halsey St, Newark</div>
 <div style="color:#BFB3A3;padding-top:6px;">Free entry. Or watch via live stream!</div>
 </td></tr>
