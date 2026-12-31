@@ -21,7 +21,7 @@ The club in one paragraph: **JAMES RASHAD** records live albums in front of a sm
 **Stack:** a static site on Netlify (HTML, CSS and a little vanilla JS) plus two Netlify Functions. Signups are stored in Netlify Blobs, and email is sent through Resend. There is no framework and no external database. Domain: thesongbird.club (registered at Spaceship).
 
 **Pages and routes**
-- `/` and `/join`: the signup page (same file). It shows the wordmark, "Live Album Recording and Art Auction", "Join free. Members get members-only prices and exclusive access to art, merch & more.", the form, then the first-show date and address.
+- `/` and `/join`: the signup page (same file). It shows the wordmark, "Live Album Recording and Art Auction", "Join free. Get members-only prices and exclusive access to music, art, merch & more.", the form, then the first-show date and address.
 - `/welcome`: the thank-you page after signup. It says the request is in and the team will get back to them by text and email within 48 hours. It also shows the show date, a downloadable calendar file (.ics) for March 27, 2027, and a tip to check the spam or Promotions folder.
 - `/api/signup`: the function that receives the form.
 - `/admin` and `/admin/signups.csv`: a password-protected signup list and its CSV export (HTTP Basic auth, username `admin`, password from an environment variable).
